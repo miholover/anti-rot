@@ -9,19 +9,17 @@ A multi-agent skill for keeping developer docs, project instructions, and tests 
 - **Audit**  Use anti-rot to check the release docs and tests. Show evidence. Leave files unchanged.
 - **Cleanup**  Use anti-rot to trim the release docs and tests in place. Summarize the changes.
 
-Both modes check each document and relevant tests against current code and configuration. Cleanup preserves paths, headings, and structure by default. It respects the roles of `AGENTS.md` and `README.md`, keeping useful navigation, indexes, essential context, and links between documents.
+Both modes check docs and tests against current code and configuration. Cleanup favors deletion, merging, and in-place fixes. Findings, defects, and follow-ups stay in the report unless requested otherwise.
 
 ## What it keeps
 
-| Responsibility | Action | What stays |
-| --- | --- | --- |
-| Cleanup | Cut temporary notes, obsolete steps, and historical details that no longer serve a purpose. Merge duplicates without losing information or coverage. | Useful rationale, compatibility requirements, and tests that catch distinct failures. |
-| Correction | Fix inaccurate descriptions, broken references, and tests proven stale. | Valid assertions and their preconditions. Flag uncertain items and leave them intact. |
-| Constraint protection | Never modify, remove, or weaken hard constraints. If code conflicts with a constraint, report both locations. | Original wording, scope, conditions, exceptions, and force, plus valid tests that enforce the constraint. |
+| Area | Cleanup |
+| --- | --- |
+| Docs | Keep structure, decisions, and essential context. Merge repeated explanations by meaning. Add links only to replace substantial repetition, fill a navigation gap, or meet project rules. Respect the roles of `AGENTS.md` and `README.md`. |
+| Hard constraints | Keep wording, scope, conditions, and exceptions intact. If code conflicts, preserve valid tests and report both locations. |
+| Tests | Keep checks that catch distinct failures. Trim redundant setup, mocks, and checks that only confirm the fixture. Verify retained tests run. Report gaps. Add cases or assertions only on request. |
 
-After deduplication, verify that retained tests run. The skill reports coverage gaps and adds cases or assertions only on request. Production code, configuration, and CI stay untouched.
-
-Reports show net lines and characters for docs and tests separately and explain any growth. No deletion quota applies.
+Production code, configuration, and CI stay untouched. Reports separate docs from tests, show line and character changes, count links added and removed, and explain necessary growth. No deletion quota applies.
 
 ## Install
 
