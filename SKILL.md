@@ -18,11 +18,13 @@ Respect the requested scope. Audits are read-only. For cleanup, make the smalles
 
 ## Tests
 
+By default, limit test edits to cleanup, deduplication, and necessary corrections to existing checks. Do not add cases (including parameter rows) or assertions unless the user explicitly asks for them. Report coverage gaps in the final summary without filling them.
+
 Identify the failure each test can catch. Remove a case only when evidence establishes at least one of these conditions.
 
-- A named surviving test catches the same regression under equivalent conditions. Preserve distinct inputs, boundaries, and assertions before merging. Check the combined changes so replacements cannot disappear together.
+- A named surviving test catches the same regression under equivalent conditions. When merging, preserve each distinct valid assertion with its original inputs and preconditions. Keep the original case if the merge would require a new check. Verify that the replacement survives all edits.
 - The protected behavior was explicitly retired.
-- The test cannot detect a relevant failure and has no useful check worth repairing or moving.
+- The test cannot detect a relevant failure and has no meaningful check to preserve.
 
 Similarity, unchanged coverage, failures, and skips alone never justify removal. Never weaken assertions to make a suite pass. Run affected tests before and after test changes using the project's own commands. Confirm the retained cases actually ran. Defer removals that rely on unverified replacements. Preserve test discovery and check references before removing support files.
 

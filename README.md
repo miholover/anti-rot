@@ -12,6 +12,8 @@ A multi-agent skill that cleans up developer docs, project instructions, and aut
 
 An **audit** is read-only. A **cleanup** applies justified fixes within the requested scope. Either can cover a single file, a feature, or the whole repository.
 
+By default, test edits are limited to cleanup, deduplication, and necessary corrections. Merges preserve existing valid assertions. The skill reports coverage gaps and adds cases or assertions only on explicit request.
+
 ## What it keeps
 
 Suppose a page size defaults to 20 and the contract sets a maximum of 100.
