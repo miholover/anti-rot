@@ -17,7 +17,7 @@ Both modes check docs and tests against current code and configuration. Cleanup 
 | --- | --- |
 | Docs | Keep structure, decisions, and essential context. Merge repeated explanations by meaning. Add links only to replace substantial repetition, fill a navigation gap, or meet project rules. Respect the roles of `AGENTS.md` and `README.md`. |
 | Hard constraints | Keep wording, scope, conditions, and exceptions intact. If code conflicts, preserve valid tests and report both locations. |
-| Tests | Keep checks that catch distinct failures. Trim redundant setup, mocks, and checks that only confirm the fixture. Verify retained tests run. Report gaps. Add cases or assertions only on request. |
+| Tests | Remove only what demonstrably adds no verification value. Fix stale tests for active behavior in place. Keep uncertain items and report them along with coverage gaps. Add cases or assertions only on request. |
 
 Production code, configuration, and CI stay untouched. Reports separate docs from tests, show line and character changes, count links added and removed, and explain necessary growth. No deletion quota applies.
 

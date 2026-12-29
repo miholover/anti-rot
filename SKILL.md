@@ -19,9 +19,11 @@ Preserve the roles of `AGENTS.md` and `README.md`, including navigation, indexes
 
 ## Tests
 
-Group related assertions by behavior. Compare tests by the failures they catch. Trim redundant setup and mocks, assertions that only confirm fixture data, and checks of incidental implementation details. Preserve distinct valid assertions with their inputs and preconditions. Report coverage gaps. Add cases, parameter rows, or assertions only on explicit request.
+Find stale, temporary, duplicate, or ineffective tests. Group checks by behavior and compare the failures they catch. Prefer in-place fixes for behavior still in use. Report coverage gaps. Add cases, parameter rows, or assertions only on explicit request.
 
-Delete a case only with evidence for at least one condition.
+Remove cases, setup, mocks, assertions, or checks of implementation details only if proven to add no verification value. Preserve isolation, contracts, distinct regression coverage, and valid assertions with their inputs and preconditions. If unsure, keep and report.
+
+Case deletion also requires evidence for at least one condition.
 
 - A named surviving test catches the same regression under equivalent conditions. Skip merges requiring new checks.
 - The behavior was explicitly retired.
