@@ -2,26 +2,24 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A multi-agent skill for keeping developer docs, project instructions, and tests consistent with current code. Aim for one purpose per section or test. Keep useful repetition.
+A multi-agent skill for keeping developer docs, project instructions, and tests consistent with current code. Aim for one purpose per section or test.
 
 ## Try it
 
 - **Audit**  Use anti-rot to check the release docs and tests. Show evidence. Leave files unchanged.
 - **Cleanup**  Use anti-rot to trim the release docs and tests in place. Summarize the changes.
 
-Both modes check documentation and test expectations against current code and configuration. Cleanup corrects stale descriptions and preserves paths, headings, and structure by default. If code breaks a contract, the skill keeps the rule and valid tests and reports the conflict.
+Both modes check each document and relevant tests against current code and configuration. Cleanup preserves paths, headings, and structure by default.
 
 ## What it keeps
 
-| Finding | Cleanup |
-| --- | --- |
-| A completed rollout log includes a constraint that still applies. | Delete the timeline. Keep the constraint and why it matters. |
-| Two pages describe the same upload steps. | Link to the release guide from troubleshooting. Keep local exceptions. |
-| Both pages tell readers to stop if a checksum fails. | Keep the warning on both pages so each is safe to follow alone. |
-| Two tests catch the same regression under identical conditions. | Verify one still runs before removing the duplicate. Preserve distinct valid assertions. |
-| Two similar tests exercise different failure modes. | Keep both. |
+| Responsibility | Action | What stays |
+| --- | --- | --- |
+| Cleanup | Cut temporary notes, obsolete steps, and historical details that no longer serve a purpose. Merge duplicates without losing information or coverage. | Useful rationale, compatibility requirements, and tests that catch distinct failures. |
+| Correction | Fix inaccurate descriptions, broken references, and tests proven stale. | Valid assertions and their preconditions. Flag uncertain items and leave them intact. |
+| Constraint protection | Never delete or weaken hard rules. If code violates a contract, report both locations. | The rule's scope, conditions, exceptions, and force, plus valid tests that enforce it. |
 
-The skill reports coverage gaps and adds cases or assertions only on request. Production code, configuration, and CI stay untouched.
+After deduplication, verify that retained tests run. The skill reports coverage gaps and adds cases or assertions only on request. Production code, configuration, and CI stay untouched.
 
 Reports show net lines and characters for docs and tests separately and explain any growth. No deletion quota applies.
 
