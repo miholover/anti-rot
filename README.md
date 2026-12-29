@@ -2,41 +2,38 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A multi-agent skill that cleans up developer docs, project instructions, and automated tests. It edits in place, keeps hard rules intact, and checks which bugs would go undetected if a test were removed.
+A multi-agent skill for keeping developer docs, project instructions, and tests consistent with current code. Aim for one purpose per section or test. Keep useful repetition.
 
 ## Try it
 
-> Use anti-rot to audit the pagination docs and tests. Show the evidence for each finding. Leave files unchanged.
+- **Audit**  Use anti-rot to check the release docs and tests. Show evidence. Leave files unchanged.
+- **Cleanup**  Use anti-rot to trim the release docs and tests in place. Summarize the changes.
 
-> Use anti-rot to clean up the pagination docs and tests. Keep the existing structure and summarize the changes.
-
-An **audit** is read-only. A **cleanup** applies justified fixes within the requested scope. Either can cover a single file, a feature, or the whole repository.
-
-By default, test edits are limited to cleanup, deduplication, and necessary corrections. Merges preserve existing valid assertions. The skill reports coverage gaps and adds cases or assertions only on explicit request.
+Both modes check documentation and test expectations against current code and configuration. Cleanup corrects stale descriptions and preserves paths, headings, and structure by default. If code breaks a contract, the skill keeps the rule and valid tests and reports the conflict.
 
 ## What it keeps
 
-Suppose a page size defaults to 20 and the contract sets a maximum of 100.
-
 | Finding | Cleanup |
 | --- | --- |
-| A guide still describes the current default as 10. | Correct the value in place after checking the implementation and tests. |
-| Two tests check the same default under identical conditions. | Keep one, verify it runs, and remove the duplicate. |
-| A test that rejects 101 fails because the implementation accepts it. | Keep the test and the limit. Report the implementation defect. |
+| A completed rollout log includes a constraint that still applies. | Delete the timeline. Keep the constraint and why it matters. |
+| Two pages describe the same upload steps. | Link to the release guide from troubleshooting. Keep local exceptions. |
+| Both pages tell readers to stop if a checksum fails. | Keep the warning on both pages so each is safe to follow alone. |
+| Two tests catch the same regression under identical conditions. | Verify one still runs before removing the duplicate. Preserve distinct valid assertions. |
+| Two similar tests exercise different failure modes. | Keep both. |
 
-The skill leaves production code, configuration, and CI untouched. It preserves document paths and headings unless you ask for a restructure. It reports what it reviewed, changed, preserved, and verified, including any unresolved issues. Finding nothing to change is a valid outcome.
+The skill reports coverage gaps and adds cases or assertions only on request. Production code, configuration, and CI stay untouched.
+
+Reports show net lines and characters for docs and tests separately and explain any growth. No deletion quota applies.
 
 ## Install
 
-Use a host that supports multiple agents with independent contexts. The host handles coordination. If that capability is missing, the skill reports the limitation and stops.
+The host must coordinate agents with independent contexts. Otherwise the skill reports the limitation and stops. The skill uses project tools and adds no runtime dependencies.
 
-Place [SKILL.md](SKILL.md) in an `anti-rot` directory under your host's skills folder. If your host reads `~/.agents/skills` for all projects, you can clone the repository there.
+Place [SKILL.md](SKILL.md) in your host's skills folder under `anti-rot/`. For hosts that load `~/.agents/skills`, you can also clone the repository.
 
 ```sh
 git clone https://github.com/miholover/anti-rot.git "$HOME/.agents/skills/anti-rot"
 ```
-
-Only `SKILL.md` is required. The skill uses your project's existing test tools and adds no runtime dependencies.
 
 ## Credits
 
