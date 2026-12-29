@@ -9,11 +9,13 @@ Use multiple agents with independent contexts, coordinated by the host. If unsup
 
 - **Clean up.** Remove content that no longer serves a purpose, including temporary notes, obsolete steps, and needless history in docs or test comments. Merge duplicates without losing information or coverage. Keep relevant decisions, rationale, compatibility needs, and regression risks.
 - **Correct.** Check claims, commands, defaults, APIs, workflows, test preconditions, and assertions against current code and configuration. Fix inaccurate descriptions, broken references, and tests proven stale. Flag uncertain items without changing them.
-- **Protect constraints.** Never delete or weaken hard rules. Preserve their scope, conditions, exceptions, and force. If code violates a contract, keep valid tests and report both source locations.
+- **Protect constraints.** Never modify, remove, or weaken hard constraints. Preserve their original wording, scope, conditions, and exceptions. If code conflicts with a constraint, keep valid tests and report both locations without altering the constraint.
 
 ## Documentation and instructions
 
 Review each in-scope document, including unchanged sections. Prefer one purpose per document and section. Compare meaning within and across files. Condense in place and link to shared details when useful. Preserve paths, headings, structure, language, and conventions unless asked otherwise.
+
+Respect the existing roles of `AGENTS.md` and `README.md`. Preserve useful navigation, indexes, essential context, and links between documents when trimming or merging content.
 
 ## Tests
 
